@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadForge™ — Premium Lead Generation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#080A0E',
+            void: '#0D0F14',
+            panel: '#12151C',
+            border: '#1E2330',
+            gold: '#C9A84C',
+            'gold-light': '#E8C97A',
+            'gold-dim': '#7A6330',
+            smoke: '#8892A4',
+            mist: '#B0BACA',
+            ivory: '#EEF0F4',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4,0,0.6,1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%,100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition: '200% center' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <script src="translations.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg,#C9A84C,#E8C97A)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 13L8 3L13 13M5.5 9.5H10.5" stroke="#080A0E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-display font-800 text-lg tracking-tight text-ivory">LeadForge<span class="text-gold">™</span></span>
+        </a>
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#services" data-i18n="nav_services" class="text-sm text-smoke hover:text-ivory transition-colors font-body">Services</a>
+          <a href="#calculateur" data-i18n="nav_calculator" class="text-sm text-smoke hover:text-ivory transition-colors font-body">Calculateur ROI</a>
+          <a href="#stats" data-i18n="nav_results" class="text-sm text-smoke hover:text-ivory transition-colors font-body">Résultats</a>
+          <a href="#contact" data-i18n="nav_contact" class="text-sm text-smoke hover:text-ivory transition-colors font-body">Contact</a>
+        </div>
+
+        <!-- CTA + lang + burger -->
+        <div class="flex items-center gap-4">
+          <button id="lang-btn" class="text-xs font-bold border border-border px-2 py-1 rounded text-smoke hover:text-ivory transition-all uppercase">EN</button>
+          <a href="#contact" data-i18n="nav_start" class="hidden md:block btn-gold px-5 py-2 rounded-full text-sm transition-all">
+            Démarrer
+          </a>
+          <button id="burger" class="md:hidden w-9 h-9 flex flex-col justify-center gap-1.5 items-center" aria-label="Menu">
+            <span class="w-5 h-0.5 bg-ivory transition-all" id="b1"></span>
+            <span class="w-5 h-0.5 bg-ivory transition-all" id="b2"></span>
+            <span class="w-4 h-0.5 bg-ivory transition-all" id="b3"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden border-t border-border">
+      <div class="px-6 py-4 flex flex-col gap-4">
+        <a href="#services" data-i18n="nav_services" class="text-smoke hover:text-ivory py-1 font-body text-sm mobile-link">Services</a>
+        <a href="#calculateur" data-i18n="nav_calculator" class="text-smoke hover:text-ivory py-1 font-body text-sm mobile-link">ROI Calculator</a>
+        <a href="#stats" data-i18n="nav_results" class="text-smoke hover:text-ivory py-1 font-body text-sm mobile-link">Results</a>
+        <a href="#contact" data-i18n="nav_contact" class="text-smoke hover:text-ivory py-1 font-body text-sm mobile-link">Contact</a>
+        <a href="#contact" data-i18n="nav_start" class="btn-gold px-5 py-2.5 rounded-full text-sm text-center">Start Now</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <!-- Background image -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600"
+        alt="City"
+        class="w-full h-full object-cover opacity-10"
+        style="object-position: center 30%"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to bottom, #080A0E 0%, transparent 30%, transparent 60%, #080A0E 100%)"></div>
+    </div>
+
+    <!-- Glow -->
+    <div class="hero-glow"></div>
+
+    <!-- Grid pattern -->
+    <div class="absolute inset-0 z-0" style="background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-28 lg:py-40 w-full">
+      <div class="max-w-4xl">
+
+        <!-- Badge -->
+        <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8" style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse-slow"></span>
+          <span data-i18n="hero_badge" class="text-gold text-xs font-display font-600 tracking-widest uppercase">Agence de Leads #1 en Europe</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-800 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-none tracking-tight mb-8 reveal delay-1">
+          <span data-i18n="hero_title_1" class="text-ivory block">Turn your</span>
+          <span data-i18n="hero_title_2" class="gold-shimmer block">budget into clients.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p data-i18n="hero_sub" class="font-body font-300 text-lg lg:text-xl text-smoke max-w-xl leading-relaxed mb-10 reveal delay-2">
+          LeadForge™ generates ultra-qualified leads for ambitious companies. No cold traffic. No wasted time. Only prospects ready to sign.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 reveal delay-3">
+          <a href="#contact" class="relative inline-flex cta-pulse">
+            <span class="btn-gold inline-flex items-center gap-3 px-8 py-4 rounded-full text-base">
+              <span data-i18n="hero_cta_audit">Get a free audit</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#calculateur" data-i18n="hero_cta_roi" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-border hover:border-gold/30 text-mist hover:text-ivory transition-all text-base font-body">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.5 5.5L10.5 8L6.5 10.5V5.5Z" fill="currentColor"/>
+            </svg>
+            Calculate my ROI
+          </a>
+        </div>
+
+        <!-- Mini stats -->
+        <div class="flex flex-wrap gap-8 mt-16 reveal delay-4">
+          <div class="flex items-center gap-3">
+            <div class="text-2xl font-display font-700 text-ivory">+2,400</div>
+            <div data-i18n="hero_stat_generated" class="text-xs text-smoke leading-tight">Leads generated<br/>this month</div>
+          </div>
+          <div class="w-px self-stretch bg-border"></div>
+          <div class="flex items-center gap-3">
+            <div class="text-2xl font-display font-700 text-ivory">94%</div>
+            <div data-i18n="hero_stat_satisfaction" class="text-xs text-smoke leading-tight">Satisfaction<br/>rate</div>
+          </div>
+          <div class="w-px self-stretch bg-border"></div>
+          <div class="flex items-center gap-3">
+            <div class="text-2xl font-display font-700 text-ivory">×4.7</div>
+            <div data-i18n="hero_stat_roi" class="text-xs text-smoke leading-tight">Average ROI<br/>observed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
+      <div class="text-xs text-gold-dim font-display tracking-widest uppercase">Scroll</div>
+      <div class="w-px h-10 bg-gradient-to-b from-gold-dim to-transparent"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       SOCIAL PROOF — LOGOS
+  ═══════════════════════════════════════════ -->
+  <section class="py-16 border-t border-b border-border overflow-hidden">
+    <p data-i18n="social_proof" class="text-center text-xs font-display tracking-widest uppercase text-smoke mb-10 reveal">They trust us</p>
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <!-- Logo set 1 -->
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 120 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="700" font-size="20">NEXO</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 140 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="300" font-size="18">VERTEX</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 100 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="800" font-size="18">ARC</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 160 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="500" font-size="17">ORION CO.</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 120 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="600" font-size="19">PEAK</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 180 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="300" font-size="17">STRATOS INC</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 120 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="700" font-size="18">FLUX</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 130 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="500" font-size="18">PRISM</text>
+          </svg>
+        </div>
+        <!-- Logo set 2 (duplicate for seamless loop) -->
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 120 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="700" font-size="20">NEXO</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 140 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="300" font-size="18">VERTEX</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 100 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="800" font-size="18">ARC</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 160 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="500" font-size="17">ORION CO.</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 120 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="600" font-size="19">PEAK</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 180 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="300" font-size="17">STRATOS INC</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 120 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="Syne,sans-serif" font-weight="700" font-size="18">FLUX</text>
+          </svg>
+        </div>
+        <div class="logo-brand flex items-center justify-center px-2 h-10">
+          <svg height="28" viewBox="0 0 130 28" fill="#8892A4" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="22" font-family="DM Sans,sans-serif" font-weight="500" font-size="18">PRISM</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════════ -->
+  <section id="services" class="py-28 max-w-7xl mx-auto px-6 lg:px-8">
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 mb-4">
+          <div class="w-6 h-px bg-gold"></div>
+          <span data-i18n="services_badge" class="text-gold text-xs font-display tracking-widest uppercase reveal">Our services</span>
+        </div>
+        <h2 data-i18n="services_title" class="font-display font-800 text-4xl lg:text-5xl text-ivory leading-tight reveal delay-1">
+          The complete arsenal<br/>to dominate your market.
+        </h2>
+      </div>
+      <p data-i18n="services_sub" class="font-body text-smoke max-w-sm leading-relaxed reveal reveal-right">
+        Each service is designed for a single goal: filling your pipeline with qualified prospects, every week.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <!-- Card 1 -->
+      <div class="service-card rounded-2xl p-8 reveal delay-1">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round">
+            <path d="M11 2L13.5 8H20L15 12L17 18L11 14.5L5 18L7 12L2 8H8.5L11 2Z"/>
+          </svg>
+        </div>
+        <h3 data-i18n="service_1_title" class="font-display font-700 text-lg text-ivory mb-3">B2B Qualified Leads</h3>
+        <p data-i18n="service_1_desc" class="font-body text-smoke text-sm leading-relaxed mb-6">Advanced behavioral targeting. We identify your ideal prospects with surgical precision before they even look for your solution.</p>
+        <div class="flex items-center gap-2 text-gold text-xs font-display tracking-wide">
+          <span data-i18n="service_learn_more">Discover</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 6h8M7 3l3 3-3 3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 2 — Featured -->
+      <div class="service-card rounded-2xl p-8 reveal delay-2 md:col-span-2 lg:col-span-1" style="background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, rgba(18,21,28,1) 60%); border-color: rgba(201,168,76,0.2);">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 20L7 15M7 15L10 18L15 10M15 10L20 2M15 10H10"/>
+          </svg>
+        </div>
+        <div data-i18n="service_2_badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full mb-4 text-xs font-display" style="background: rgba(201,168,76,0.12); color: #E8C97A;">
+          ★ Most Popular
+        </div>
+        <h3 data-i18n="service_2_title" class="font-display font-700 text-lg text-ivory mb-3">Pipeline Automation</h3>
+        <p data-i18n="service_2_desc" class="font-body text-smoke text-sm leading-relaxed mb-6">Multi-touch email sequences, automatic scoring, and intelligent nurturing. Your sales team focuses only on hot deals.</p>
+        <div class="flex items-center gap-2 text-gold text-xs font-display tracking-wide">
+          <span data-i18n="service_learn_more">Discover</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 6h8M7 3l3 3-3 3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card rounded-2xl p-8 reveal delay-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="9"/>
+            <path d="M11 6v5l3 3"/>
+          </svg>
+        </div>
+        <h3 data-i18n="service_3_title" class="font-display font-700 text-lg text-ivory mb-3">Performance Advertising</h3>
+        <p data-i18n="service_3_desc" class="font-body text-smoke text-sm leading-relaxed mb-6">Google Ads, Meta, LinkedIn. Every euro of budget is optimized in real-time by our algorithms to maximize your cost per lead.</p>
+        <div class="flex items-center gap-2 text-gold text-xs font-display tracking-wide">
+          <span data-i18n="service_learn_more">Discover</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 6h8M7 3l3 3-3 3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="service-card rounded-2xl p-8 reveal delay-1">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="8" height="8" rx="2"/>
+            <rect x="12" y="2" width="8" height="8" rx="2"/>
+            <rect x="2" y="12" width="8" height="8" rx="2"/>
+            <rect x="12" y="12" width="8" height="8" rx="2"/>
+          </svg>
+        </div>
+        <h3 data-i18n="service_4_title" class="font-display font-700 text-lg text-ivory mb-3">Data Intelligence</h3>
+        <p data-i18n="service_4_desc" class="font-body text-smoke text-sm leading-relaxed mb-6">Data enrichment, ICP mapping, and granular segmentation. Know your prospects better than they know themselves.</p>
+        <div class="flex items-center gap-2 text-gold text-xs font-display tracking-wide">
+          <span data-i18n="service_learn_more">Discover</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 6h8M7 3l3 3-3 3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="service-card rounded-2xl p-8 reveal delay-2">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5c0 2.5-4 4.5-9 4.5S2 17 2 14.5c0-1.5 1.5-2.8 3.8-3.7"/>
+            <path d="M11 3C8.8 3 7 4.3 7 6s1.8 3 4 3 4-1.3 4-3-1.8-3-4-3z"/>
+            <path d="M18 7l2 2-2 2M14 9h6"/>
+          </svg>
+        </div>
+        <h3 data-i18n="service_5_title" class="font-display font-700 text-lg text-ivory mb-3">CRM & Integrations</h3>
+        <p data-i18n="service_5_desc" class="font-body text-smoke text-sm leading-relaxed mb-6">Native connection with Salesforce, HubSpot, Pipedrive. Your leads flow directly into your CRM, enriched and ready for action.</p>
+        <div class="flex items-center gap-2 text-gold text-xs font-display tracking-wide">
+          <span data-i18n="service_learn_more">Discover</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 6h8M7 3l3 3-3 3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="service-card rounded-2xl p-8 reveal delay-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 2v4M11 16v4M4.22 4.22l2.83 2.83M14.95 14.95l2.83 2.83M2 11h4M16 11h4M4.22 17.78l2.83-2.83M14.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <h3 data-i18n="service_6_title" class="font-display font-700 text-lg text-ivory mb-3">Reporting & Analytics</h3>
+        <p data-i18n="service_6_desc" class="font-body text-smoke text-sm leading-relaxed mb-6">Real-time dashboard, multi-touch attribution, and weekly reports. You know exactly where every euro goes and what it generates.</p>
+        <div class="flex items-center gap-2 text-gold text-xs font-display tracking-wide">
+          <span data-i18n="service_learn_more">Discover</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 6h8M7 3l3 3-3 3"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       STATS
+  ═══════════════════════════════════════════ -->
+  <section id="stats" class="py-20" style="background: #0D0F14;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-1">
+
+        <div class="p-8 lg:p-12 reveal text-center border-r border-b lg:border-b-0 border-border">
+          <div class="font-display font-800 text-4xl lg:text-5xl text-ivory mb-2" data-count="2400" data-prefix="+" data-suffix="">
+            <span class="ticker">0</span>
+          </div>
+          <div data-i18n="stats_leads" class="text-smoke text-sm font-body">Leads generated / mo</div>
+        </div>
+
+        <div class="p-8 lg:p-12 reveal delay-1 text-center border-b lg:border-b-0 lg:border-r border-border">
+          <div class="font-display font-800 text-4xl lg:text-5xl text-ivory mb-2" data-count="94" data-prefix="" data-suffix="%">
+            <span class="ticker">0</span>
+          </div>
+          <div data-i18n="stats_satisfaction" class="text-smoke text-sm font-body">Client satisfaction</div>
+        </div>
+
+        <div class="p-8 lg:p-12 reveal delay-2 text-center border-r border-border">
+          <div class="font-display font-800 text-4xl lg:text-5xl text-ivory mb-2" data-count="47" data-prefix="×" data-suffix="" data-decimal="true">
+            <span class="ticker">0</span>
+          </div>
+          <div data-i18n="stats_roi" class="text-smoke text-sm font-body">Average ROI</div>
+        </div>
+
+        <div class="p-8 lg:p-12 reveal delay-3 text-center">
+          <div class="font-display font-800 text-4xl lg:text-5xl text-ivory mb-2" data-count="180" data-prefix="" data-suffix="+">
+            <span class="ticker">0</span>
+          </div>
+          <div data-i18n="stats_active" class="text-smoke text-sm font-body">Active clients</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       ROI CALCULATOR
+  ═══════════════════════════════════════════ -->
+  <section id="calculateur" class="py-28 max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="divider mb-20"></div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: copy -->
+      <div>
+        <div class="inline-flex items-center gap-2 mb-4">
+          <div class="w-6 h-px bg-gold"></div>
+          <span data-i18n="calc_badge" class="text-gold text-xs font-display tracking-widest uppercase reveal">ROI Calculator</span>
+        </div>
+        <h2 class="font-display font-800 text-4xl lg:text-5xl text-ivory leading-tight mb-6 reveal delay-1">
+          <span data-i18n="calc_title">How much is<br/>your budget<br/><span class="gold-shimmer">worth to you?</span></span>
+        </h2>
+        <p data-i18n="calc_sub" class="font-body text-smoke leading-relaxed mb-8 reveal delay-2">
+          Slide the cursor to estimate your real-time return on investment with LeadForge™. Based on the real averages of our 180 active clients.
+        </p>
+
+        <!-- Feature list -->
+        <ul class="space-y-3 reveal delay-3">
+          <li class="flex items-center gap-3 text-sm text-mist font-body">
+            <div class="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(201,168,76,0.15);">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                <path d="M1.5 4L3 5.5L6.5 2" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span data-i18n="calc_feature_1">Estimation based on real data</span>
+          </li>
+          <li class="flex items-center gap-3 text-sm text-mist font-body">
+            <div class="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(201,168,76,0.15);">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                <path d="M1.5 4L3 5.5L6.5 2" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span data-i18n="calc_feature_2">No hidden fees or commissions</span>
+          </li>
+          <li class="flex items-center gap-3 text-sm text-mist font-body">
+            <div class="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(201,168,76,0.15);">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                <path d="M1.5 4L3 5.5L6.5 2" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span data-i18n="calc_feature_3">Guaranteed results within 30 days</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: calculator -->
+      <div class="reveal reveal-right delay-1">
+        <div class="rounded-3xl p-8 lg:p-10" style="background: #12151C; border: 1px solid #1E2330;">
+
+          <!-- Slider section -->
+          <div class="mb-10">
+            <div class="flex justify-between items-end mb-4">
+              <label data-i18n="calc_label_budget" class="text-sm font-display text-smoke tracking-wide uppercase">Monthly Advertising Budget</label>
+              <div class="font-display font-700 text-2xl text-ivory" id="budget-display">5 000 €</div>
+            </div>
+            <div class="relative mb-3">
+              <input
+                type="range"
+                id="budget-slider"
+                min="1000"
+                max="50000"
+                step="500"
+                value="5000"
+                class="w-full"
+                style="--pct: 8%;"
+              />
+            </div>
+            <div class="flex justify-between text-xs text-smoke font-body">
+              <span>1 000 €</span>
+              <span>50 000 €</span>
+            </div>
+          </div>
+
+          <!-- Sector select -->
+          <div class="mb-10">
+            <label data-i18n="calc_label_sector" class="text-sm font-display text-smoke tracking-wide uppercase block mb-3">Your Sector</label>
+            <div class="grid grid-cols-3 gap-2" id="sector-selector">
+              <button data-i18n="calc_sector_saas" data-multiplier="1.0" class="sector-btn active px-3 py-2 rounded-lg text-xs font-display transition-all" style="background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35); color: #E8C97A;">SaaS / Tech</button>
+              <button data-i18n="calc_sector_realestate" data-multiplier="0.85" class="sector-btn px-3 py-2 rounded-lg text-xs font-display transition-all" style="background: #1E2330; border: 1px solid #1E2330; color: #8892A4;">Real Estate</button>
+              <button data-i18n="calc_sector_finance" data-multiplier="1.2" class="sector-btn px-3 py-2 rounded-lg text-xs font-display transition-all" style="background: #1E2330; border: 1px solid #1E2330; color: #8892A4;">Finance</button>
+              <button data-i18n="calc_sector_ecommerce" data-multiplier="0.75" class="sector-btn px-3 py-2 rounded-lg text-xs font-display transition-all" style="background: #1E2330; border: 1px solid #1E2330; color: #8892A4;">E-commerce</button>
+              <button data-i18n="calc_sector_services" data-multiplier="0.9" class="sector-btn px-3 py-2 rounded-lg text-xs font-display transition-all" style="background: #1E2330; border: 1px solid #1E2330; color: #8892A4;">Services</button>
+              <button data-i18n="calc_sector_industry" data-multiplier="1.1" class="sector-btn px-3 py-2 rounded-lg text-xs font-display transition-all" style="background: #1E2330; border: 1px solid #1E2330; color: #8892A4;">Industry</button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="divider mb-8"></div>
+
+          <!-- Results -->
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="rounded-2xl p-5" style="background: #0D0F14; border: 1px solid #1E2330;">
+              <div data-i18n="calc_result_leads" class="text-xs font-display text-smoke uppercase tracking-wide mb-2">Estimated Leads</div>
+              <div class="font-display font-700 text-3xl text-ivory mb-1">
+                <span id="leads-count">125</span>
+              </div>
+              <div data-i18n="calc_result_leads_sub" class="text-xs text-smoke font-body">per month</div>
+            </div>
+            <div class="rounded-2xl p-5" style="background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(18,21,28,1)); border: 1px solid rgba(201,168,76,0.2);">
+              <div data-i18n="calc_result_rev" class="text-xs font-display text-gold-light uppercase tracking-wide mb-2">Potential Revenue</div>
+              <div class="font-display font-700 text-3xl text-gold-light mb-1">
+                <span id="revenue-count">62 500</span> €
+              </div>
+              <div data-i18n="calc_result_rev_sub" class="text-xs text-smoke font-body">per month</div>
+            </div>
+          </div>
+
+          <!-- ROI bar -->
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span data-i18n="calc_result_roi" class="text-xs font-display text-smoke uppercase tracking-wide">Estimated ROI</span>
+              <span class="font-display font-700 text-gold" id="roi-value">×4.7</span>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden" style="background: #1E2330;">
+              <div id="roi-bar" class="h-full rounded-full transition-all duration-700" style="width: 47%; background: linear-gradient(to right, #C9A84C, #E8C97A);"></div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <a href="#contact" data-i18n="calc_cta" class="btn-gold w-full mt-8 py-4 rounded-xl text-sm flex items-center justify-center gap-2 font-display font-700">
+            Get my personalized audit
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 7h10M8 3l4 4-4 4"/>
+            </svg>
+          </a>
+
+          <p data-i18n="calc_footer" class="text-center text-xs text-smoke mt-3 font-body">✦ Free · No commitment · Response within 24h</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIAL
+  ═══════════════════════════════════════════ -->
+  <section class="py-20" style="background: #0D0F14;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-6">
+
+        <div class="rounded-2xl p-8 reveal" style="background: #12151C; border: 1px solid #1E2330;">
+          <div class="flex gap-1 mb-4">
+            <span class="text-gold">★★★★★</span>
+          </div>
+          <p data-i18n="testimonial_1" class="font-body text-mist text-sm leading-relaxed mb-6 italic">"LeadForge multiplied our pipeline by 5 in 90 days. The quality of leads is incomparable to what we were doing before."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full overflow-hidden bg-panel">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=80&h=80" alt="" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <div class="text-xs font-display font-600 text-ivory">Marc Dupont</div>
+              <div class="text-xs text-smoke font-body">CRO, NexoSaaS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-8 reveal delay-1" style="background: #12151C; border: 1px solid #1E2330;">
+          <div class="flex gap-1 mb-4">
+            <span class="text-gold">★★★★★</span>
+          </div>
+          <p data-i18n="testimonial_2" class="font-body text-mist text-sm leading-relaxed mb-6 italic">"Our acquisition cost dropped by 60%. The LeadForge team truly understands business challenges, not just marketing."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full overflow-hidden bg-panel">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=80&h=80" alt="" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <div class="text-xs font-display font-600 text-ivory">Sophie Martin</div>
+              <div class="text-xs text-smoke font-body">CEO, Vertex Capital</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-8 reveal delay-2" style="background: #12151C; border: 1px solid #1E2330;">
+          <div class="flex gap-1 mb-4">
+            <span class="text-gold">★★★★★</span>
+          </div>
+          <p data-i18n="testimonial_3" class="font-body text-mist text-sm leading-relaxed mb-6 italic">"Results from the first week. No other agency had managed to keep its promises. LeadForge is different."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full overflow-hidden bg-panel">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=80&h=80" alt="" class="w-full h-full object-cover" />
+            </div>
+            <div>
+              <div class="text-xs font-display font-600 text-ivory">Thomas Lefèvre</div>
+              <div class="text-xs text-smoke font-body">VP Sales, Orion Group</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════ -->
+  <section id="contact" class="py-28 max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="divider mb-20"></div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left -->
+      <div>
+        <div class="inline-flex items-center gap-2 mb-4">
+          <div class="w-6 h-px bg-gold"></div>
+          <span data-i18n="contact_badge" class="text-gold text-xs font-display tracking-widest uppercase reveal">Take Action</span>
+        </div>
+        <h2 class="font-display font-800 text-4xl lg:text-5xl text-ivory leading-tight mb-6 reveal delay-1">
+          <span data-i18n="contact_title">Your next<br/>big win<br/><span class="gold-shimmer">starts here.</span></span>
+        </h2>
+        <p data-i18n="contact_sub" class="font-body text-smoke leading-relaxed mb-10 reveal delay-2">
+          Fill out this form and a LeadForge™ strategist will contact you within 24 hours with a personalized plan based on your sector and goals.
+        </p>
+
+        <!-- Contact details -->
+        <div class="space-y-4 reveal delay-3">
+          <a href="mailto:hello@leadforge.io" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.15);">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round">
+                <rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/>
+                <path d="M1.5 5l6.5 4.5L14.5 5"/>
+              </svg>
+            </div>
+            <span class="font-body text-smoke text-sm group-hover:text-ivory transition-colors">hello@leadforge.io</span>
+          </a>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.15);">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round">
+                <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6c0 3.5 4.5 8.5 4.5 8.5S12.5 9.5 12.5 6c0-2.5-2-4.5-4.5-4.5z"/>
+                <circle cx="8" cy="6" r="1.5"/>
+              </svg>
+            </div>
+            <span class="font-body text-smoke text-sm">Paris · Remote · Worldwide</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal reveal-right delay-1">
+        <div class="rounded-3xl p-8 lg:p-10 relative" style="background: #12151C; border: 1px solid #1E2330;">
+
+          <!-- Success state -->
+          <div id="form-success" class="absolute inset-0 rounded-3xl flex-col items-center justify-center text-center p-10 z-10" style="background: #12151C;">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6" style="background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 14l6 6L23 8"/>
+              </svg>
+            </div>
+            <h3 data-i18n="contact_success_title" class="font-display font-700 text-2xl text-ivory mb-3">Message sent!</h3>
+            <p data-i18n="contact_success_sub" class="font-body text-smoke text-sm">Our team will contact you within 24 hours.<br/>Keep an eye on your inbox.</p>
+          </div>
+
+          <form id="lead-form" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label data-i18n="contact_name_first" class="block text-xs font-display text-smoke uppercase tracking-wide mb-2">First Name</label>
+                <input type="text" data-i18n="contact_name_first" placeholder="John" class="input-field w-full px-4 py-3 rounded-xl text-sm" required />
+              </div>
+              <div>
+                <label data-i18n="contact_name_last" class="block text-xs font-display text-smoke uppercase tracking-wide mb-2">Last Name</label>
+                <input type="text" data-i18n="contact_name_last" placeholder="Doe" class="input-field w-full px-4 py-3 rounded-xl text-sm" required />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label data-i18n="contact_email_label" class="block text-xs font-display text-smoke uppercase tracking-wide mb-2">Professional Email</label>
+              <input type="email" data-i18n="contact_email_label" placeholder="john@company.com" class="input-field w-full px-4 py-3 rounded-xl text-sm" required />
+            </div>
+
+            <div class="mb-4">
+              <label data-i18n="contact_company" class="block text-xs font-display text-smoke uppercase tracking-wide mb-2">Company</label>
+              <input type="text" data-i18n="contact_company" placeholder="Your company name" class="input-field w-full px-4 py-3 rounded-xl text-sm" />
+            </div>
+
+            <div class="mb-4">
+              <label data-i18n="contact_budget_label" class="block text-xs font-display text-smoke uppercase tracking-wide mb-2">Monthly Budget</label>
+              <select class="input-field w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer">
+                <option data-i18n="contact_budget_select" value="" style="background:#12151C">Select...</option>
+                <option value="1k-5k" style="background:#12151C">1 000 € – 5 000 €</option>
+                <option value="5k-15k" style="background:#12151C">5 000 € – 15 000 €</option>
+                <option value="15k-50k" style="background:#12151C">15 000 € – 50 000 €</option>
+                <option value="50k+" style="background:#12151C">50 000 € +</option>
+              </select>
+            </div>
+
+            <div class="mb-6">
+              <label data-i18n="contact_goal_label" class="block text-xs font-display text-smoke uppercase tracking-wide mb-2">Your Goal</label>
+              <textarea rows="3" data-i18n="contact_goal_placeholder" placeholder="Describe your main lead generation challenge..." class="input-field w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold w-full py-4 rounded-xl text-sm font-display font-700 flex items-center justify-center gap-2">
+              <span data-i18n="contact_submit" id="btn-text">Submit my request</span>
+              <svg id="btn-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 7h10M8 3l4 4-4 4"/>
+              </svg>
+              <svg id="btn-spinner" class="hidden animate-spin" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="rgba(8,10,14,0.3)" stroke-width="2"/>
+                <path d="M8 2a6 6 0 0 1 6 6" stroke="#080A0E" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+
+            <p class="text-center text-xs text-smoke mt-4 font-body">🔒 Données protégées · 100% sans spam</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer style="background: #0D0F14; border-top: 1px solid #1E2330;">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg,#C9A84C,#E8C97A)">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3 13L8 3L13 13M5.5 9.5H10.5" stroke="#080A0E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-display font-800 text-base text-ivory">LeadForge<span class="text-gold">™</span></span>
+        </div>
+        <p data-i18n="footer_rights" class="text-xs text-smoke font-body text-center">© 2025 LeadForge™ — All rights reserved. Premium lead generation.</p>
+        <div class="flex gap-6 text-xs text-smoke font-body">
+          <a href="#" data-i18n="footer_privacy" class="hover:text-ivory transition-colors">Privacy</a>
+          <a href="#" data-i18n="footer_terms" class="hover:text-ivory transition-colors">Terms</a>
+          <a href="#" data-i18n="footer_legal" class="hover:text-ivory transition-colors">Legal Notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script src="main.js"></script>
+
+</body>
+</html>
